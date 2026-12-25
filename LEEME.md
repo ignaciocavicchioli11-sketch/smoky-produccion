@@ -12,9 +12,12 @@ smoky-produccion/
 ├── og-image.jpg    ← vista previa al compartir el link
 ├── robots.txt      ← permite que Google la indexe
 ├── sitemap.xml     ← le dice a Google qué páginas hay
-├── galeria/        ← fotos generales (img_NN.jpg)
-├── eventos/        ← fotos por evento (ev_<evento>_NN.jpg)
+├── galeria/        ← fotos generales, originales (img_NN.webp)
+├── eventos/        ← fotos por evento, originales (ev_<evento>_NN.webp)
+├── medidas/        ← copias livianas de esas fotos, hechas por la herramienta
+├── fuentes/        ← tipografías Cormorant Garamond y Montserrat (licencia OFL)
 ├── logos/          ← logos de los clientes
+├── herramientas/   ← generar-medidas.py (no se publica)
 └── LEEME.md        ← este archivo
 ```
 
@@ -40,6 +43,19 @@ Vercel la actualiza sola en menos de un minuto.
 Achicarlos ANTES de guardarlos en git (una foto de iPhone pesa 3-5 MB y para
 web sobra con 1920px de ancho). Si no, el repositorio se vuelve pesado y no
 hay forma de aligerarlo después.
+
+Cuando la foto ya está puesta en `index.html`, crear sus copias livianas:
+```
+python3 herramientas/generar-medidas.py
+```
+Así el celular baja una versión de 30-80 KB en vez de la original de 300 KB.
+Los originales nunca se tocan. Si cambiás una foto, guardala con otro nombre:
+los navegadores recuerdan las imágenes por un año.
+
+## Por qué no hay Vite ni proceso de build
+Es una sola página, sin librerías. Vite serviría para juntar y achicar muchos
+archivos, y acá hay uno. Conviene reevaluarlo si se suma GSAP, Three.js o una
+segunda página.
 
 ## Fotos que hoy no se usan
 Estas están en `galeria/` y `eventos/` pero no aparecen en el sitio:
